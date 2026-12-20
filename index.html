@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Köşe Cafe &amp; Bistro | Dijital Menü &amp; Sipariş</title>
+  <meta name="description" content="Köşe Cafe & Bistro dijital menü ve masa sipariş uygulaması. Geleneksel kahvehane lezzetleri, nitelikli kahveler, el yapımı tatlılar ve taze mutfak." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst Bilgi (Navbar) -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Köşe Cafe Ana Sayfa">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="#231812"/>
+            <path d="M12 17H25V23C25 26.59 22.09 29.5 18.5 29.5C14.91 29.5 12 26.59 12 23V17Z" stroke="#FAF6F0" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M25 18.5H27.2C28.75 18.5 30 19.75 30 21.3C30 22.85 28.75 24.1 27.2 24.1H25" stroke="#C45B38" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15.5 13.5C15.5 12.2 16.7 11.5 16.7 10.2" stroke="#E09F67" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M19.5 13.5C19.5 12.2 20.7 11.5 20.7 10.2" stroke="#E09F67" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10.5 32H26.5" stroke="#C45B38" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Köşe Cafe</span>
+          <span class="brand-slogan">Kahve, Çay &amp; Sıcak Mutfak</span>
+        </div>
+      </a>
+
+      <div class="navbar-actions">
+        <!-- Masa / Sipariş Modu Seçici -->
+        <div class="table-selector-wrap">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 10h18M6 10v9m12-9v9M4 19h16M8 6h8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <label for="tableSelect" class="sr-only">Masa veya Sipariş Türü Seçin</label>
+          <select id="tableSelect" class="table-select" aria-label="Masa veya Sipariş Türü">
+            <option value="Masa 04 • Bahçe">Masa 04 • Bahçe</option>
+            <option value="Masa 01 • Pencere Önü">Masa 01 • Pencere Önü</option>
+            <option value="Masa 02 • İç Salon">Masa 02 • İç Salon</option>
+            <option value="Masa 07 • Teras">Masa 07 • Teras</option>
+            <option value="Masa 10 • Kavurma Barı">Masa 10 • Kavurma Barı</option>
+            <option value="Gel-Al (Paket Servis)">Gel-Al (Paket)</option>
+          </select>
+        </div>
+
+        <!-- Sepet Butonu -->
+        <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Sepeti Aç" aria-expanded="false" aria-controls="cartDrawer">
+          <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
+            <path d="M16 10a4 4 0 01-8 0" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="cart-btn-label">Sepetim</span>
+          <span class="cart-count-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main>
+    <!-- Hero Alanı -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Taze Kavrum &amp; Günlük Üretim • Şu An Açık</span>
+          </div>
+          <h1 class="hero-title">
+            Her Yudumda Özen,<br />
+            <em>Her Tabakta Sıcak Bir Hikâye.</em>
+          </h1>
+          <p class="hero-subtitle">
+            Tavşankanı demleme çaydan geleneksel Türk kahvehanesi lezzetlerine, üçüncü nesil kahvelerden günlük el yapımı tatlılara ve taze mutfağımıza kadar tüm menüyü masanızdan tek dokunuşla sipariş edin.
+          </p>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>Çalışma Saatleri</strong>
+                <span>Her gün 08:30 – 01:00</span>
+              </div>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s-7-5.6-7-11a7 7 0 1114 0c0 5.4-7 11-7 11z" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <div>
+                <strong>Konum</strong>
+                <span>Erenler, 2753 Sokak No: 16, 03204 Afyonkarahisar Merkez/Afyonkarahisar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#menu-section" class="btn btn-primary btn-lg">
+              <span>Menüyü İncele</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-ghost" id="quickPopularBtn">
+              Şefin Önerilerini Gör
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Görsel & Öne Çıkan Kart -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card-showcase">
+            <div class="showcase-badge">Günün Kavrumu • Etiyopya Yirgacheffe</div>
+            <div class="showcase-art">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+                alt="Köşe Cafe kahve ve kruvasan sunumu"
+                class="showcase-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="showcase-fallback" style="display:none;">
+                <svg viewBox="0 0 120 120" fill="none">
+                  <circle cx="60" cy="60" r="48" fill="#F2EAE0"/>
+                  <path d="M36 52H74V68C74 78.49 65.49 87 55 87C44.51 87 36 78.49 36 68V52Z" fill="#C45B38"/>
+                  <path d="M74 56H80C84.42 56 88 59.58 88 64C88 68.42 84.42 72 80 72H74" stroke="#231812" stroke-width="4"/>
+                </svg>
+              </div>
+            </div>
+            <div class="showcase-footer">
+              <div>
+                <span class="showcase-label">Ortalama Servis Süresi</span>
+                <strong class="showcase-val">8 – 12 Dakika</strong>
+              </div>
+              <div class="showcase-divider"></div>
+              <div>
+                <span class="showcase-label">Misafir Puanı</span>
+                <strong class="showcase-val">★ 4.9 / 5.0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menü Bölümü -->
+    <section class="menu-section" id="menu-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Günün Menüsü</span>
+            <h2 class="section-title">Taze Lezzetlerimizi Keşfedin</h2>
+          </div>
+          <p class="section-count" id="resultCountText">22 ürün listeleniyor</p>
+        </div>
+
+        <!-- Kategori Filtreleme ve Arama Kontrol Çubuğu -->
+        <div class="controls-bar">
+          <!-- Sekmeli Kategori Butonları -->
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menü Kategorileri">
+            <button type="button" class="category-tab active" data-category="Tümü" role="tab" aria-selected="true">
+              <span>Tümü</span>
+              <span class="tab-count" data-count-for="Tümü">22</span>
+            </button>
+            <button type="button" class="category-tab" data-category="Kahvehane Klasikleri" role="tab" aria-selected="false">
+              <span>Kahvehane Klasikleri</span>
+              <span class="tab-count" data-count-for="Kahvehane Klasikleri">5</span>
+            </button>
+            <button type="button" class="category-tab" data-category="Sıcak Kahveler" role="tab" aria-selected="false">
+              <span>Sıcak Kahveler</span>
+              <span class="tab-count" data-count-for="Sıcak Kahveler">4</span>
+            </button>
+            <button type="button" class="category-tab" data-category="Soğuk İçecekler" role="tab" aria-selected="false">
+              <span>Soğuk İçecekler</span>
+              <span class="tab-count" data-count-for="Soğuk İçecekler">4</span>
+            </button>
+            <button type="button" class="category-tab" data-category="Tatlılar" role="tab" aria-selected="false">
+              <span>Tatlılar</span>
+              <span class="tab-count" data-count-for="Tatlılar">4</span>
+            </button>
+            <button type="button" class="category-tab" data-category="Atıştırmalıklar & Yemekler" role="tab" aria-selected="false">
+              <span>Atıştırmalıklar &amp; Yemekler</span>
+              <span class="tab-count" data-count-for="Atıştırmalıklar & Yemekler">5</span>
+            </button>
+          </div>
+
+          <!-- Anlık Ürün Arama Kutusu -->
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <label for="searchInput" class="sr-only">Menüde ürün veya içerik ara</label>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Ürün ara (örn. çay, oralet, salep, tost, latte)..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Aramayı temizle" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ürün Kartları Izgarası -->
+        <div class="menu-grid" id="menuGrid" aria-live="polite">
+          <!-- JavaScript ile doldurulur -->
+        </div>
+
+        <!-- Boş Arama Sonucu Durumu -->
+        <div class="empty-results" id="emptyResults" hidden>
+          <div class="empty-results-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#F2EAE0"/>
+              <path d="M21 21a6 6 0 108.48 8.48A6 6 0 0021 21zm10.5 10.5L36 36" stroke="#C45B38" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Aramanızla eşleşen bir lezzet bulamadık</h3>
+          <p>Farklı bir anahtar kelime deneyebilir veya tüm menüyü görüntülemek için filtreleri sıfırlayabilirsiniz.</p>
+          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Filtreleri Sıfırla</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Köşe Cafe &amp; Bistro</strong>
+        <p>Allerjen bilgisini servis ekibimize danışabilirsiniz. Tüm fiyatlarımıza KDV dahildir.</p>
+      </div>
+      <div class="footer-info">
+        <span>Wi-Fi: <strong>KoseCafe_Guest</strong> (Şifre: <code>kahve1890</code>)</span>
+        <span>© 2026 Köşe Cafe • Dijital Masa Menüsü</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobil Alt Yüzen Sepet Çubuğu -->
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <div class="mobile-cart-info">
+      <span class="mobile-cart-count" id="mobileCartCount">0 ürün</span>
+      <strong class="mobile-cart-total" id="mobileCartTotal">₺0,00</strong>
+    </div>
+    <button type="button" class="btn btn-primary mobile-cart-open-btn" id="mobileOpenCartBtn">
+      <span>Sepeti Gör</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Sepet Çekmecesi Arka Plan Karartması -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- Etkileşimli Sepet Çekmecesi (Drawer) -->
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle" class="drawer-title">Sipariş Sepeti</h2>
+        <p class="drawer-subtitle" id="drawerTableInfo">Masa 04 • Bahçe</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Sepeti Kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Sepet İçeriği -->
+    <div class="drawer-body" id="cartDrawerBody">
+      <!-- Boş Sepet Görünümü -->
+      <div class="cart-empty-state" id="cartEmptyState">
+        <div class="cart-empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="36" fill="#F2EAE0"/>
+            <path d="M25 34H51V46C51 53.18 45.18 59 38 59C30.82 59 25 53.18 25 46V34Z" stroke="#5C493E" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M51 37H54.5C57.54 37 60 39.46 60 42.5C60 45.54 57.54 48 54.5 48H51" stroke="#C45B38" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M33 27C33 24.5 35 23.5 35 21" stroke="#C45B38" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M41 27C41 24.5 43 23.5 43 21" stroke="#C45B38" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Sepetiniz henüz boş</h3>
+        <p>Menümüzden taze kavrulmuş kahveler veya fırından yeni çıkmış lezzetler ekleyerek siparişinizi oluşturabilirsiniz.</p>
+        <button type="button" class="btn btn-secondary" id="browseMenuFromCartBtn">Menüyü Keşfet</button>
+      </div>
+
+      <!-- Dolu Sepet Listesi -->
+      <div class="cart-filled-content" id="cartFilledContent" hidden>
+        <ul class="cart-items-list" id="cartItemsList">
+          <!-- JS ile ürün satırları buraya gelir -->
+        </ul>
+
+        <!-- Sipariş Notu -->
+        <div class="order-note-box">
+          <label for="orderNoteInput" class="order-note-label">Barista / Mutfak Notu (Opsiyonel)</label>
+          <textarea
+            id="orderNoteInput"
+            class="order-note-input"
+            rows="2"
+            placeholder="Örn: Yulaf sütüyle hazırlansın, tatlılar kahveyle birlikte gelsin..."
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sepet Alt Özeti & Aksiyonlar -->
+    <div class="drawer-footer" id="cartDrawerFooter" hidden>
+      <!-- Sepeti Temizle Satırı & Satır İçi Onay -->
+      <div class="clear-cart-row">
+        <button type="button" class="clear-cart-trigger" id="clearCartTriggerBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Sepeti Temizle</span>
+        </button>
+
+        <div class="clear-confirm-inline" id="clearConfirmBox" hidden>
+          <span>Tüm ürünler silinsin mi?</span>
+          <div class="clear-confirm-actions">
+            <button type="button" class="btn-mini btn-mini-danger" id="confirmClearCartBtn">Evet, Sil</button>
+            <button type="button" class="btn-mini btn-mini-cancel" id="cancelClearCartBtn">Vazgeç</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fiyat Hesaplama Özeti -->
+      <div class="summary-lines">
+        <div class="summary-line">
+          <span>Ara Toplam</span>
+          <span id="summarySubtotal">₺0,00</span>
+        </div>
+        <div class="summary-line summary-line-muted">
+          <span id="summaryServiceLabel">Masa Servis Ücreti (%5)</span>
+          <span id="summaryService">₺0,00</span>
+        </div>
+        <div class="summary-line summary-line-muted">
+          <span>KDV (%10 Dahil Karşılığı)</span>
+          <span id="summaryTax">₺0,00</span>
+        </div>
+        <div class="summary-line summary-line-total">
+          <span>Genel Toplam</span>
+          <strong id="summaryTotal">₺0,00</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-checkout" id="checkoutBtn">
+        <span>Siparişi Masaya Gönder</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sipariş Onay Modalı -->
+  <div class="modal-overlay" id="orderModalOverlay" hidden>
+    <div class="order-modal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <div class="order-modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="28" fill="#EAF1EC"/>
+          <path d="M18 28.5L24.5 35L38 21.5" stroke="#4A6B53" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="order-code-pill" id="orderCodeText">Sipariş #KC-4821</span>
+      <h3 id="orderModalTitle">Siparişiniz Mutfağa İletildi!</h3>
+      <p class="order-modal-desc" id="orderModalDesc">
+        Siparişiniz baristamız ve mutfak ekibimiz tarafından hazırlanmaya başladı. Ortalama <strong>10 dakika</strong> içinde servis edilecektir.
+      </p>
+      <div class="order-receipt-box" id="orderReceiptBox">
+        <!-- JS ile sipariş özeti -->
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="closeOrderModalBtn">Harika, Teşekkürler</button>
+    </div>
+  </div>
+
+  <!-- Şık Bildirim (Toast) Alanı -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
